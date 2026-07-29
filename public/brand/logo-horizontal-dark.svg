@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="320" viewBox="0 0 1400 320">
+<rect width="1400" height="320" fill="#0B0B0D"/>
+<g transform="translate(60 70) scale(1.4)" color="#C9A56B">
+<g fill="none" stroke="currentColor" stroke-linecap="square" stroke-linejoin="miter">
+  <path d="M34 18V110" stroke-width="5"/>
+  <path d="M45 18V110" stroke-width="2.4"/>
+  <path d="M45 20H67C84 20 94 29 94 42C94 55 84 63 68 63H45" stroke-width="4"/>
+  <path d="M45 63H70C90 63 102 73 102 88C102 103 90 110 70 110H45" stroke-width="4"/>
+</g>
+</g>
+<text x="305" y="155" fill="#F5F5F3" font-family="Arial, Helvetica, sans-serif" font-size="78" letter-spacing="15">BRANDSLEEKS</text>
+<line x1="310" y1="215" x2="470" y2="215" stroke="#C9A56B" stroke-width="2"/>
+<text x="530" y="225" fill="#C9A56B" font-family="Arial, Helvetica, sans-serif" font-size="30" letter-spacing="15">GROUP LTD</text>
+<line x1="890" y1="215" x2="1050" y2="215" stroke="#C9A56B" stroke-width="2"/>
+</svg>
