@@ -12,7 +12,7 @@ const links = [
 const FOCUSABLE_SELECTOR =
   'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
-export function MobileMenu() {
+export function MobileMenu({ isLight = false }: { isLight?: boolean }) {
   const [open, setOpen] = useState(false);
   const panelId = useId();
   const wrapperRef = useRef<HTMLDivElement>(null);
@@ -79,6 +79,17 @@ export function MobileMenu() {
     };
   }, [open]);
 
+  // Once open, the panel behind the button is always the opaque dark
+  // overlay, so the icon can always be light. Only while closed does it need
+  // to react to whatever section is currently behind the (transparent)
+  // header bar.
+  const barColor =
+    isLight && !open ? "bg-inverse-foreground" : "bg-foreground";
+  const toggleFocusRing =
+    isLight && !open
+      ? "focus-visible:outline-inverse-foreground"
+      : "focus-visible:outline-gold";
+
   return (
     <div className="md:hidden" ref={wrapperRef}>
       <button
@@ -88,23 +99,23 @@ export function MobileMenu() {
         aria-controls={panelId}
         aria-label={open ? "Close menu" : "Open menu"}
         onClick={() => setOpen((value) => !value)}
-        className="relative z-50 flex h-10 w-10 flex-col items-center justify-center gap-[5px] rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+        className={`relative z-50 flex h-10 w-10 flex-col items-center justify-center gap-[5px] rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${toggleFocusRing}`}
       >
         <span
           aria-hidden="true"
-          className={`h-px w-6 bg-foreground transition-transform duration-(--duration-fast) ease-(--ease-standard) ${
+          className={`h-px w-6 transition-transform duration-(--duration-fast) ease-(--ease-standard) ${barColor} ${
             open ? "translate-y-[6px] rotate-45" : ""
           }`}
         />
         <span
           aria-hidden="true"
-          className={`h-px w-6 bg-foreground transition-opacity duration-(--duration-fast) ${
+          className={`h-px w-6 transition-opacity duration-(--duration-fast) ${barColor} ${
             open ? "opacity-0" : "opacity-100"
           }`}
         />
         <span
           aria-hidden="true"
-          className={`h-px w-6 bg-foreground transition-transform duration-(--duration-fast) ease-(--ease-standard) ${
+          className={`h-px w-6 transition-transform duration-(--duration-fast) ease-(--ease-standard) ${barColor} ${
             open ? "-translate-y-[6px] -rotate-45" : ""
           }`}
         />

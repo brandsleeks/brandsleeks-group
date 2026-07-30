@@ -25,6 +25,14 @@
     var(--color-stone-gray) 78%,
     var(--color-off-white) 22%
   );
+  /* Darkened Stone Gray for secondary text on inverse (off-white) sections —
+     Stone Gray alone is only 2.98:1 on Off White (fails AA); this mix is
+     6.96:1. Same hue, same role, just readable in the other direction. */
+  --muted-foreground-on-inverse: color-mix(
+    in srgb,
+    var(--color-stone-gray) 55%,
+    var(--color-deep-black) 45%
+  );
 
   /* Borders — hairline only, derived from stone gray at low opacity */
   --border: rgb(138 143 152 / 24%);
@@ -81,6 +89,7 @@
   --color-inverse-foreground: var(--inverse-foreground);
   --color-muted-foreground: var(--muted-foreground);
   --color-muted-foreground-strong: var(--muted-foreground-strong);
+  --color-muted-foreground-on-inverse: var(--muted-foreground-on-inverse);
   --color-border: var(--border);
   --color-border-strong: var(--border-strong);
   --color-gold: var(--accent-gold);
