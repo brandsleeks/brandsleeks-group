@@ -1,26 +1,156 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Approved brand palette — docs/BRAND.md. Do not add or alter colors here. */
+  --color-deep-black: #0b0b0d;
+  --color-charcoal: #1a1a1f;
+  --color-champagne-gold: #c9a56b;
+  --color-warm-gold: #a88743;
+  --color-off-white: #f5f5f3;
+  --color-stone-gray: #8a8f98;
+
+  /* Surfaces & text — institutional dark canvas is the default per BRAND.md's
+     70/20/10 ratio; off-white is reserved for inverse sections and text. */
+  --background: var(--color-deep-black);
+  --foreground: var(--color-off-white);
+  --surface: var(--color-charcoal);
+  --surface-foreground: var(--color-off-white);
+  --inverse-background: var(--color-off-white);
+  --inverse-foreground: var(--color-deep-black);
+  --muted-foreground: var(--color-stone-gray);
+  /* Brightened Stone Gray for long descriptive text — same hue, higher
+     effective contrast against Deep Black (6.05:1 -> 7.97:1, still AA). */
+  --muted-foreground-strong: color-mix(
+    in srgb,
+    var(--color-stone-gray) 78%,
+    var(--color-off-white) 22%
+  );
+
+  /* Borders — hairline only, derived from stone gray at low opacity */
+  --border: rgb(138 143 152 / 24%);
+  --border-strong: rgb(138 143 152 / 48%);
+
+  /* Gold accents — accent only, never a background fill or body text color */
+  --accent-gold: var(--color-champagne-gold);
+  --accent-gold-warm: var(--color-warm-gold);
+
+  /* Spacing — 8px base unit; section-* follows docs/DESIGN_SYSTEM.md ranges */
+  --spacing-section-sm: 4rem; /* 64px, mobile section spacing */
+  --spacing-section-md: 6rem; /* 96px, desktop minimum */
+  --spacing-section-lg: 10rem; /* 160px, desktop maximum */
+
+  /* Container widths */
+  --container-content: 1280px;
+  --container-reading: 720px;
+
+  /* Radius — docs/DESIGN_SYSTEM.md caps radius at 8px */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+
+  /* Typography scale (size / line-height pairs) */
+  --text-display-2xl: 4.5rem;
+  --text-display-2xl-line-height: 1.05;
+  --text-display-xl: 3.5rem;
+  --text-display-xl-line-height: 1.1;
+  --text-display-lg: 2.5rem;
+  --text-display-lg-line-height: 1.15;
+  --text-display-md: 2rem;
+  --text-display-md-line-height: 1.25;
+  --text-body-lg: 1.125rem;
+  --text-body-lg-line-height: 1.6;
+  --text-body: 1rem;
+  --text-body-line-height: 1.6;
+  --text-body-sm: 0.875rem;
+  --text-body-sm-line-height: 1.5;
+  --text-caption: 0.75rem;
+  --text-caption-line-height: 1.4;
+
+  /* Motion — docs/DESIGN_SYSTEM.md: opacity/translate only, 180-500ms */
+  --duration-fast: 180ms;
+  --duration-base: 300ms;
+  --duration-slow: 500ms;
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-@theme inline {
+@theme {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-surface: var(--surface);
+  --color-surface-foreground: var(--surface-foreground);
+  --color-inverse-background: var(--inverse-background);
+  --color-inverse-foreground: var(--inverse-foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted-foreground-strong: var(--muted-foreground-strong);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-gold: var(--accent-gold);
+  --color-gold-warm: var(--accent-gold-warm);
+
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-serif-display);
+
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Typography scale — semantic classes over raw utilities so size and
+   line-height always travel together. */
+@layer components {
+  .text-display-2xl {
+    font-family: var(--font-display);
+    font-size: var(--text-display-2xl);
+    line-height: var(--text-display-2xl-line-height);
+  }
+
+  .text-display-xl {
+    font-family: var(--font-display);
+    font-size: var(--text-display-xl);
+    line-height: var(--text-display-xl-line-height);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  .text-display-lg {
+    font-family: var(--font-display);
+    font-size: var(--text-display-lg);
+    line-height: var(--text-display-lg-line-height);
+  }
+
+  .text-display-md {
+    font-family: var(--font-display);
+    font-size: var(--text-display-md);
+    line-height: var(--text-display-md-line-height);
+  }
+
+  .text-body-lg {
+    font-size: var(--text-body-lg);
+    line-height: var(--text-body-lg-line-height);
+  }
+
+  .text-body {
+    font-size: var(--text-body);
+    line-height: var(--text-body-line-height);
+  }
+
+  .text-body-sm {
+    font-size: var(--text-body-sm);
+    line-height: var(--text-body-sm-line-height);
+  }
+
+  .text-caption {
+    font-size: var(--text-caption);
+    line-height: var(--text-caption-line-height);
+  }
 }
