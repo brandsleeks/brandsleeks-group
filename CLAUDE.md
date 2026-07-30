@@ -17,7 +17,7 @@ Build the institutional website of Brandsleeks Group Ltd, a UK holding company t
 Next.js 15+, App Router, TypeScript strict, Tailwind CSS, shadcn/ui only where useful, subtle motion, Vercel.
 
 ## Required pages
-`/`, `/companies`, `/about`, `/contact`, `/legal`
+`/`, `/companies`, `/about`, `/contact`, `/legal`, `/privacy`
 
 ## Required checks
 `npm run lint`, `npm run typecheck`, `npm run build`

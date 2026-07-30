@@ -9,11 +9,21 @@ Brandsleeks Group Ltd builds and operates specialised businesses designed around
 We combine focused execution, technology and long-term thinking to create companies built to last.
 
 ## Operating model
-**Identify** — Find an important problem worth solving.  
-**Build** — Create the offer, systems and operating foundation.  
-**Operate** — Execute with discipline and measurable standards.  
-**Scale** — Expand what works without losing focus.
+**A disciplined approach to building specialised businesses.**
+
+Every company within the group is created around a clearly identified problem, focused execution and long-term operational discipline.
+
+**01 — Identify meaningful problems.**  
+We begin with important commercial or operational problems that deserve dedicated solutions.
+
+**02 — Build specialised businesses.**  
+Each company exists to solve one category of problems exceptionally well.
+
+**03 — Operate for the long term.**  
+We prioritise durable execution, disciplined growth and continuous improvement over short-term expansion.
 
 ## Contact
-**Build with us.**  
-For partnerships, opportunities and group enquiries.
+**Let’s start a conversation.**  
+For partnerships, opportunities or general enquiries, contact Brandsleeks Group.
+
+Contact the group
