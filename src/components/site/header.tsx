@@ -21,20 +21,41 @@ export function Header() {
   const [isLight, setIsLight] = useState(false);
 
   useEffect(() => {
-    const lightSections = document.querySelectorAll(
-      '[data-header-theme="light"]',
+    const lightSections = Array.from(
+      document.querySelectorAll<HTMLElement>('[data-header-theme="light"]'),
     );
     if (lightSections.length === 0) return;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        setIsLight(entries.some((entry) => entry.isIntersecting));
-      },
-      { rootMargin: "-96px 0px -100% 0px", threshold: 0 },
-    );
+    // Sample whichever section currently sits behind the header's own
+    // vertical midpoint (~half of its ~72-80px height), rather than its top
+    // or full height — that's what the logo/nav text visually sit against,
+    // and it keeps the mismatch window symmetric in both scroll directions.
+    const HEADER_MIDPOINT = 40;
 
-    lightSections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
+    let ticking = false;
+    const updateTheme = () => {
+      ticking = false;
+      const overLight = lightSections.some((section) => {
+        const rect = section.getBoundingClientRect();
+        return rect.top <= HEADER_MIDPOINT && rect.bottom > HEADER_MIDPOINT;
+      });
+      setIsLight(overLight);
+    };
+
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(updateTheme);
+    };
+
+    updateTheme();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
 
   const logoSrc = isLight
