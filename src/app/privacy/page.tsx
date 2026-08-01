@@ -28,22 +28,31 @@ export default function PrivacyPage() {
 
       <ManuscriptIdea
         locator="Server logs"
-        heading="Standard technical server logs may be processed by the hosting provider."
+        heading="Standard technical server logs may be processed by the hosting and email-delivery providers."
       >
         <p>
           This can include information such as IP address, browser type and
           request timestamps, generated automatically by any website&rsquo;s
-          hosting infrastructure.
+          hosting and email infrastructure.
         </p>
       </ManuscriptIdea>
 
       <ManuscriptIdea
         locator="Contact form"
-        heading="The contact form on this website is not yet active."
+        heading="Contact form submissions are used only to review and respond to your enquiry."
       >
         <p>
-          Messages submitted through it are not currently received or
-          stored.
+          Messages are transmitted through Resend, our email-delivery
+          provider, and sent directly to our team. This website does not
+          intentionally store submissions in a database. If you have
+          questions about how your enquiry was handled, contact{" "}
+          <a
+            href="mailto:contact@brandsleeks.com"
+            className="underline underline-offset-4 hover:text-foreground"
+          >
+            contact@brandsleeks.com
+          </a>
+          .
         </p>
       </ManuscriptIdea>
 
