@@ -46,10 +46,20 @@
   --spacing-section-sm: 4rem; /* 64px, mobile section spacing */
   --spacing-section-md: 6rem; /* 96px, desktop minimum */
   --spacing-section-lg: 10rem; /* 160px, desktop maximum */
+  /* Manuscript system — gap between adjacent ideas on the same page.
+     Deliberately smaller than --spacing-section-sm (used for title-to-
+     first-idea), so the title always reads as senior to what follows it. */
+  --spacing-manuscript-idea: 3rem; /* 48px */
 
   /* Container widths */
   --container-content: 1280px;
   --container-reading: 720px;
+  /* Manuscript + Gloss system (institutional pages: About, Companies,
+     Governance, Legal, Privacy, Terms) — narrower than the homepage's
+     reading width, since a locator column shares its horizontal budget. */
+  --container-manuscript: 40rem; /* 640px */
+  --gloss-width: 6rem; /* 96px — fits the longest locator word, tracked */
+  --gloss-gap: 3rem; /* 48px — separates the two tracks without splitting them */
 
   /* Radius — docs/DESIGN_SYSTEM.md caps radius at 8px */
   --radius-sm: 4px;
@@ -64,6 +74,10 @@
   --text-display-lg-line-height: 1.15;
   --text-display-md: 2rem;
   --text-display-md-line-height: 1.25;
+  /* Smaller display size for repeated editorial rows (e.g. About) — a size
+     that stays proportionate whether the heading is one line or three. */
+  --text-display-sm: 1.75rem;
+  --text-display-sm-line-height: 1.3;
   --text-body-lg: 1.125rem;
   --text-body-lg-line-height: 1.6;
   --text-body: 1rem;
@@ -141,6 +155,12 @@
     font-family: var(--font-display);
     font-size: var(--text-display-md);
     line-height: var(--text-display-md-line-height);
+  }
+
+  .text-display-sm {
+    font-family: var(--font-display);
+    font-size: var(--text-display-sm);
+    line-height: var(--text-display-sm-line-height);
   }
 
   .text-body-lg {

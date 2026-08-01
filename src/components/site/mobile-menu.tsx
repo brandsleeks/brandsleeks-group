@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 
 const links = [
@@ -13,6 +14,7 @@ const FOCUSABLE_SELECTOR =
   'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 export function MobileMenu({ isLight = false }: { isLight?: boolean }) {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const panelId = useId();
   const wrapperRef = useRef<HTMLDivElement>(null);
@@ -136,7 +138,10 @@ export function MobileMenu({ isLight = false }: { isLight?: boolean }) {
                 ref={index === 0 ? firstLinkRef : undefined}
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className="text-display-md w-fit focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+                aria-current={pathname === link.href ? "page" : undefined}
+                className={`text-display-md w-fit focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold ${
+                  pathname === link.href ? "text-gold" : ""
+                }`}
               >
                 {link.label}
               </Link>

@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Container } from "@/components/ui/container";
 import { MobileMenu } from "@/components/site/mobile-menu";
@@ -13,6 +14,8 @@ const links = [
 ];
 
 export function Header() {
+  const pathname = usePathname();
+
   // The header is fixed and transparent, so it sits directly over whatever
   // section is currently at the top of the viewport. Sections can opt in to
   // a light background via data-header-theme="light"; while one is passing
@@ -95,15 +98,23 @@ export function Header() {
           className="hidden items-center gap-10 md:flex"
           aria-label="Primary"
         >
-          {links.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className={`text-body-sm transition-colors duration-(--duration-fast) ease-(--ease-standard) focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 ${navLinkColor} ${focusRing}`}
-            >
-              {link.label}
-            </Link>
-          ))}
+          {links.map((link) => {
+            const isActive = pathname === link.href;
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                aria-current={isActive ? "page" : undefined}
+                className={`text-body-sm underline-offset-4 transition-colors duration-(--duration-fast) ease-(--ease-standard) focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 ${
+                  isActive
+                    ? `underline ${isLight ? "text-inverse-foreground" : "text-foreground"}`
+                    : navLinkColor
+                } ${focusRing}`}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
         </nav>
 
         <Link
