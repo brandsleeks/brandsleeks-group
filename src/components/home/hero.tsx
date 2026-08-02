@@ -3,7 +3,7 @@ import { Container } from "@/components/ui/container";
 
 export function Hero() {
   return (
-    <section className="bg-background pb-24 pt-40 md:pb-32 md:pt-48">
+    <section className="min-h-[100svh] bg-background pb-24 pt-40 md:min-h-0 md:pb-32 md:pt-48">
       <Container>
         <div className="max-w-(--container-reading) border-l-2 border-gold pl-6 md:pl-10">
           <p className="text-caption font-medium uppercase tracking-[0.2em] text-gold">
