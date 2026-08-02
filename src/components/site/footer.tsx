@@ -5,13 +5,24 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Container } from "@/components/ui/container";
 
-const links = [
+const primaryLinks = [
   { href: "/companies", label: "Companies" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
+];
+
+const legalLinks = [
   { href: "/legal", label: "Legal" },
   { href: "/privacy", label: "Privacy" },
 ];
+
+function footerLinkClassName(isActive: boolean) {
+  return `text-body-sm underline-offset-4 transition-colors duration-(--duration-fast) ease-(--ease-standard) focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold ${
+    isActive
+      ? "text-foreground underline"
+      : "text-muted-foreground-strong hover:text-foreground"
+  }`;
+}
 
 export function Footer() {
   const pathname = usePathname();
@@ -20,41 +31,55 @@ export function Footer() {
     <footer className="bg-background text-foreground">
       <Container>
         <div className="border-t border-border py-(--spacing-section-sm)">
-          <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
-            <Image
-              src="/brand/logo-horizontal-dark.svg"
-              alt="Brandsleeks Group"
-              width={210}
-              height={48}
-            />
+          <div className="flex flex-col gap-10 md:flex-row md:flex-wrap md:items-start md:gap-x-16 md:gap-y-10">
+            <div className="max-w-xs">
+              <Image
+                src="/brand/logo-horizontal-dark.svg"
+                alt="Brandsleeks Group"
+                width={210}
+                height={48}
+              />
+              <p className="mt-6 text-body-sm text-muted-foreground-strong">
+                Brandsleeks Group Ltd builds and operates specialised
+                businesses designed around real commercial and operational
+                needs.
+              </p>
+            </div>
 
-            <nav
-              aria-label="Footer"
-              className="flex flex-wrap gap-x-8 gap-y-3"
-            >
-              {links.map((link) => {
-                const isActive = pathname === link.href;
-                return (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    aria-current={isActive ? "page" : undefined}
-                    className={`text-body-sm underline-offset-4 transition-colors duration-(--duration-fast) ease-(--ease-standard) focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold ${
-                      isActive
-                        ? "text-foreground underline"
-                        : "text-muted-foreground-strong hover:text-foreground"
-                    }`}
-                  >
-                    {link.label}
-                  </Link>
-                );
-              })}
+            <nav aria-label="Footer" className="flex flex-col gap-3">
+              {primaryLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  aria-current={pathname === link.href ? "page" : undefined}
+                  className={footerLinkClassName(pathname === link.href)}
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </nav>
+
+            <nav aria-label="Legal" className="flex flex-col gap-3">
+              {legalLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  aria-current={pathname === link.href ? "page" : undefined}
+                  className={footerLinkClassName(pathname === link.href)}
+                >
+                  {link.label}
+                </Link>
+              ))}
             </nav>
           </div>
 
-          <p className="mt-14 text-caption text-muted-foreground">
-            © 2026 Brandsleeks Group Ltd. All rights reserved.
-          </p>
+          <div className="mt-14 flex flex-col gap-2 text-caption text-muted-foreground sm:flex-row sm:items-center sm:gap-4">
+            <p>© 2026 Brandsleeks Group Ltd. All rights reserved.</p>
+            <span className="hidden sm:inline" aria-hidden="true">
+              ·
+            </span>
+            <p>Registered in the United Kingdom.</p>
+          </div>
         </div>
       </Container>
     </footer>

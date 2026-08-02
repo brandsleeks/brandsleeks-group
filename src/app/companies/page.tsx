@@ -1,20 +1,18 @@
-import type { Metadata } from "next";
 import { ManuscriptTitle } from "@/components/manuscript/manuscript-title";
 import { Container } from "@/components/ui/container";
 import { CompanyEntry } from "@/components/companies/company-entry";
+import { buildPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "Companies | Brandsleeks Group Ltd",
+export const metadata = buildPageMetadata({
+  title: "Companies",
   description:
     "Specialised businesses built around clear problems, focused markets and disciplined execution.",
-  alternates: {
-    canonical: "/companies",
-  },
-};
+  path: "/companies",
+});
 
 export default function CompaniesPage() {
   return (
-    <main className="bg-background text-foreground">
+    <main id="main-content" className="bg-background text-foreground">
       <ManuscriptTitle label="Companies" title="Our companies" />
 
       <Container>

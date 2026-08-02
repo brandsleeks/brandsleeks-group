@@ -1,18 +1,17 @@
-import type { Metadata } from "next";
 import { ManuscriptTitle } from "@/components/manuscript/manuscript-title";
 import { ManuscriptIdea } from "@/components/manuscript/manuscript-idea";
+import { buildPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "About | Brandsleeks Group Ltd",
-  description: "Brandsleeks Group Ltd is a UK holding company.",
-  alternates: {
-    canonical: "/about",
-  },
-};
+export const metadata = buildPageMetadata({
+  title: "About",
+  description:
+    "Brandsleeks Group Ltd is a UK holding company that creates and owns specialised businesses, each operated independently under its own name and management.",
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (
-    <main className="bg-background text-foreground">
+    <main id="main-content" className="bg-background text-foreground">
       <ManuscriptTitle label="About" title="Brandsleeks Group Ltd" />
 
       <ManuscriptIdea

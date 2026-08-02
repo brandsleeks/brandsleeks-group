@@ -1,18 +1,17 @@
-import type { Metadata } from "next";
 import { ManuscriptTitle } from "@/components/manuscript/manuscript-title";
 import { ManuscriptIdea } from "@/components/manuscript/manuscript-idea";
+import { buildPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "Privacy | Brandsleeks Group Ltd",
-  description: "Privacy policy for the Brandsleeks Group Ltd website.",
-  alternates: {
-    canonical: "/privacy",
-  },
-};
+export const metadata = buildPageMetadata({
+  title: "Privacy",
+  description:
+    "Privacy policy for the Brandsleeks Group Ltd website, covering server logs and contact form submissions.",
+  path: "/privacy",
+});
 
 export default function PrivacyPage() {
   return (
-    <main className="bg-background text-foreground">
+    <main id="main-content" className="bg-background text-foreground">
       <ManuscriptTitle label="Privacy" title="Privacy policy" />
 
       <ManuscriptIdea

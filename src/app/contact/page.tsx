@@ -1,19 +1,18 @@
-import type { Metadata } from "next";
 import { ManuscriptTitle } from "@/components/manuscript/manuscript-title";
 import { Container } from "@/components/ui/container";
 import { ContactForm } from "@/components/contact/contact-form";
+import { buildPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "Contact | Brandsleeks Group Ltd",
-  description: "For partnerships, opportunities or general enquiries.",
-  alternates: {
-    canonical: "/contact",
-  },
-};
+export const metadata = buildPageMetadata({
+  title: "Contact",
+  description:
+    "Contact Brandsleeks Group Ltd for partnerships, opportunities or general enquiries.",
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (
-    <main className="bg-background text-foreground">
+    <main id="main-content" className="bg-background text-foreground">
       <ManuscriptTitle label="Contact" title="Contact Brandsleeks Group" />
 
       <Container>

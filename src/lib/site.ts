@@ -17,3 +17,5 @@ function resolveSiteUrl(): string {
 }
 
 export const SITE_URL = resolveSiteUrl();
+
+export const SITE_NAME = "Brandsleeks Group Ltd";

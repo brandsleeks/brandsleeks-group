@@ -1,9 +1,9 @@
 /**
- * Visually matches the homepage's CompaniesPreview panel exactly (same
- * tokens, same structure) but is defined independently — the homepage file
- * is not touched during this build phase. No "View company" link here,
- * since this component is used on the page that link would otherwise point
- * to.
+ * Matches the homepage CompaniesPreview's list-row treatment (same index
+ * column, same hairline dividers as the Operating Model list) but is
+ * defined independently — the homepage file is not touched during this
+ * build phase. No "View company" link here, since this component is used
+ * on the page that link would otherwise point to.
  */
 export function CompanyEntry({
   index,
@@ -17,24 +17,21 @@ export function CompanyEntry({
   description: string;
 }) {
   return (
-    <div className="border-t border-b border-border">
-      <div className="grid grid-cols-1 gap-6 bg-surface p-8 md:grid-cols-12 md:gap-8 md:p-10">
+    <div className="max-w-(--container-reading) border-b border-border">
+      <div className="flex gap-6 border-t border-border py-8 md:gap-10">
         <span
-          className="text-caption text-muted-foreground md:col-span-1"
+          className="w-8 shrink-0 text-body-sm text-muted-foreground"
           aria-hidden="true"
         >
           {index}
         </span>
 
-        <div className="md:col-span-4">
-          <h2 className="text-2xl font-semibold">{label}</h2>
-          <span className="mt-3 inline-block rounded-sm border border-border-strong px-2 py-1 text-caption uppercase tracking-wide text-muted-foreground">
+        <div>
+          <h2 className="text-display-md">{label}</h2>
+          <p className="mt-2 text-caption font-medium uppercase tracking-[0.2em] text-muted-foreground">
             {status}
-          </span>
-        </div>
-
-        <div className="md:col-span-7">
-          <p className="text-body-lg text-muted-foreground-strong">
+          </p>
+          <p className="mt-4 text-body-lg text-muted-foreground-strong">
             {description}
           </p>
         </div>

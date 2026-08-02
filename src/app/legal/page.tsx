@@ -1,18 +1,17 @@
-import type { Metadata } from "next";
 import { ManuscriptTitle } from "@/components/manuscript/manuscript-title";
 import { ManuscriptIdea } from "@/components/manuscript/manuscript-idea";
+import { buildPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "Legal | Brandsleeks Group Ltd",
-  description: "Legal information for Brandsleeks Group Ltd.",
-  alternates: {
-    canonical: "/legal",
-  },
-};
+export const metadata = buildPageMetadata({
+  title: "Legal",
+  description:
+    "Legal information for Brandsleeks Group Ltd, a company registered in the United Kingdom.",
+  path: "/legal",
+});
 
 export default function LegalPage() {
   return (
-    <main className="bg-background text-foreground">
+    <main id="main-content" className="bg-background text-foreground">
       <ManuscriptTitle label="Legal" title="Legal information" />
 
       <ManuscriptIdea

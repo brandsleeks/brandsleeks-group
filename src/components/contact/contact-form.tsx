@@ -219,7 +219,7 @@ export function ContactForm() {
           <button
             type="submit"
             disabled={status === "submitting"}
-            className="w-fit rounded-sm bg-gold px-8 py-3 text-caption font-medium uppercase tracking-[0.12em] text-background transition-colors duration-(--duration-fast) ease-(--ease-standard) hover:bg-gold-warm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold disabled:cursor-not-allowed disabled:opacity-60"
+            className="w-fit rounded-sm border border-border-strong px-8 py-3 text-body-sm font-medium text-foreground transition-colors duration-(--duration-fast) ease-(--ease-standard) hover:border-gold hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold disabled:cursor-not-allowed disabled:opacity-60"
           >
             {status === "submitting" ? "Sending…" : "Submit"}
           </button>

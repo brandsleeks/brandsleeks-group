@@ -2,10 +2,7 @@ import { Container } from "@/components/ui/container";
 
 export function GroupStatement() {
   return (
-    <section
-      data-header-theme="light"
-      className="bg-inverse-background py-(--spacing-section-md) text-inverse-foreground md:py-(--spacing-section-lg)"
-    >
+    <section className="bg-inverse-background py-(--spacing-section-md) text-inverse-foreground md:py-(--spacing-section-lg)">
       <Container>
         <div className="max-w-(--container-reading) border-l-2 border-gold pl-6 md:pl-10">
           <h2 className="text-display-lg">
