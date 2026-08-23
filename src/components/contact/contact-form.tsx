@@ -7,7 +7,7 @@ import {
 } from "@/lib/contact-validation";
 
 const inputClasses =
-  "w-full rounded-sm border border-border-strong bg-transparent px-4 py-3 text-body text-foreground placeholder:text-muted-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold";
+  "w-full rounded-sm border border-border-strong bg-background px-4 py-4 text-body text-foreground transition-colors duration-(--duration-fast) placeholder:text-muted-foreground hover:border-muted-foreground focus-visible:border-gold focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-0 focus-visible:outline-gold";
 
 const labelClasses = "text-body-sm font-medium text-foreground";
 
@@ -79,15 +79,7 @@ export function ContactForm() {
 
   return (
     <div>
-      <p className="text-body-sm text-muted-foreground-strong">
-        You can also reach us directly at{" "}
-        <a href="mailto:contact@brandsleeks.com" className="underline underline-offset-4 hover:text-foreground">
-          contact@brandsleeks.com
-        </a>
-        .
-      </p>
-
-      <div role="status" aria-live="polite" className="mt-6">
+      <div role="status" aria-live="polite">
         {status === "success" && (
           <p className="text-body-lg text-muted-foreground-strong">
             Thank you. Your enquiry has been sent.
@@ -103,7 +95,7 @@ export function ContactForm() {
           ref={formRef}
           onSubmit={handleSubmit}
           noValidate
-          className="mt-8 flex flex-col gap-6"
+          className="flex flex-col gap-6"
         >
           {/* Honeypot — left blank by real visitors, invisible to sighted
               users and screen readers alike, filled in by most form-spam
@@ -128,55 +120,22 @@ export function ContactForm() {
             />
           </div>
 
-          <div className="flex flex-col gap-2">
-            <label htmlFor="name" className={labelClasses}>
-              Name
-            </label>
-            <input
-              id="name"
-              name="name"
-              type="text"
-              autoComplete="name"
-              required
-              minLength={CONTACT_FIELD_LIMITS.name.min}
-              maxLength={CONTACT_FIELD_LIMITS.name.max}
-              aria-invalid={fieldErrors.name ? "true" : undefined}
-              aria-describedby={fieldErrors.name ? "name-error" : undefined}
-              className={inputClasses}
-            />
-            {fieldErrors.name && (
-              <p id="name-error" className={errorTextClasses}>
-                {fieldErrors.name}
-              </p>
-            )}
+          <div className="grid gap-6 sm:grid-cols-2">
+            <div className="flex flex-col gap-2">
+              <label htmlFor="name" className={labelClasses}>Name <span className="text-muted-foreground">*</span></label>
+              <input id="name" name="name" type="text" autoComplete="name" required minLength={CONTACT_FIELD_LIMITS.name.min} maxLength={CONTACT_FIELD_LIMITS.name.max} aria-invalid={fieldErrors.name ? "true" : undefined} aria-describedby={fieldErrors.name ? "name-error" : undefined} className={inputClasses} />
+              {fieldErrors.name && <p id="name-error" className={errorTextClasses}>{fieldErrors.name}</p>}
+            </div>
+
+            <div className="flex flex-col gap-2">
+              <label htmlFor="email" className={labelClasses}>Email <span className="text-muted-foreground">*</span></label>
+              <input id="email" name="email" type="email" autoComplete="email" required maxLength={CONTACT_FIELD_LIMITS.email.max} aria-invalid={fieldErrors.email ? "true" : undefined} aria-describedby={fieldErrors.email ? "email-error" : undefined} className={inputClasses} />
+              {fieldErrors.email && <p id="email-error" className={errorTextClasses}>{fieldErrors.email}</p>}
+            </div>
           </div>
 
           <div className="flex flex-col gap-2">
-            <label htmlFor="email" className={labelClasses}>
-              Email
-            </label>
-            <input
-              id="email"
-              name="email"
-              type="email"
-              autoComplete="email"
-              required
-              maxLength={CONTACT_FIELD_LIMITS.email.max}
-              aria-invalid={fieldErrors.email ? "true" : undefined}
-              aria-describedby={fieldErrors.email ? "email-error" : undefined}
-              className={inputClasses}
-            />
-            {fieldErrors.email && (
-              <p id="email-error" className={errorTextClasses}>
-                {fieldErrors.email}
-              </p>
-            )}
-          </div>
-
-          <div className="flex flex-col gap-2">
-            <label htmlFor="organisation" className={labelClasses}>
-              Organisation
-            </label>
+            <label htmlFor="organisation" className={labelClasses}>Organisation <span className="font-normal text-muted-foreground">(optional)</span></label>
             <input
               id="organisation"
               name="organisation"
@@ -195,13 +154,11 @@ export function ContactForm() {
           </div>
 
           <div className="flex flex-col gap-2">
-            <label htmlFor="message" className={labelClasses}>
-              Message
-            </label>
+            <label htmlFor="message" className={labelClasses}>Message <span className="text-muted-foreground">*</span></label>
             <textarea
               id="message"
               name="message"
-              rows={5}
+              rows={7}
               required
               minLength={CONTACT_FIELD_LIMITS.message.min}
               maxLength={CONTACT_FIELD_LIMITS.message.max}
@@ -219,9 +176,9 @@ export function ContactForm() {
           <button
             type="submit"
             disabled={status === "submitting"}
-            className="w-fit rounded-sm border border-border-strong px-8 py-3 text-body-sm font-medium text-foreground transition-colors duration-(--duration-fast) ease-(--ease-standard) hover:border-gold hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold disabled:cursor-not-allowed disabled:opacity-60"
+            className="w-full rounded-sm bg-foreground px-8 py-4 text-body-sm font-semibold text-background transition-colors duration-(--duration-fast) ease-(--ease-standard) hover:bg-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold disabled:cursor-not-allowed disabled:opacity-60 sm:w-fit"
           >
-            {status === "submitting" ? "Sending…" : "Submit"}
+            {status === "submitting" ? "Sending…" : "Send enquiry"}
           </button>
         </form>
       )}

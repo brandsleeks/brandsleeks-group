@@ -26,7 +26,7 @@ export function OperatingModel() {
     <section className="bg-background py-(--spacing-section-md) text-foreground md:py-(--spacing-section-lg)">
       <Container>
         <div className="max-w-(--container-reading)">
-          <p className="text-caption font-medium uppercase tracking-[0.2em] text-gold">
+          <p className="text-caption font-medium uppercase tracking-[0.2em] text-muted-foreground-strong">
             Operating model
           </p>
           <h2 className="mt-6 text-display-lg">

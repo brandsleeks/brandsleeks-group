@@ -1,7 +1,9 @@
 import { Hero } from "@/components/home/hero";
 import { GroupStatement } from "@/components/home/group-statement";
 import { CompaniesPreview } from "@/components/home/companies-preview";
-import { OperatingModel } from "@/components/home/operating-model";
+import { WhatWeBuild } from "@/components/home/what-we-build";
+import { AboutGroup } from "@/components/home/about-group";
+import { Founder } from "@/components/home/founder";
 import { ContactCta } from "@/components/home/contact-cta";
 import { buildPageMetadata } from "@/lib/metadata";
 
@@ -17,7 +19,9 @@ export default function Home() {
       <Hero />
       <GroupStatement />
       <CompaniesPreview />
-      <OperatingModel />
+      <WhatWeBuild />
+      <AboutGroup />
+      <Founder />
       <ContactCta />
     </main>
   );

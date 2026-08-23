@@ -2,9 +2,9 @@ import { Container } from "@/components/ui/container";
 
 export function GroupStatement() {
   return (
-    <section className="bg-inverse-background py-(--spacing-section-md) text-inverse-foreground md:py-(--spacing-section-lg)">
+    <section className="viewport-section bg-inverse-background py-(--spacing-section-md) text-inverse-foreground md:py-(--spacing-section-lg)">
       <Container>
-        <div className="max-w-(--container-reading) border-l-2 border-gold pl-6 md:pl-10">
+        <div className="max-w-(--container-reading)">
           <h2 className="text-display-lg">
             We combine focused execution, technology and long-term thinking
             to create companies built to last.

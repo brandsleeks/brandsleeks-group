@@ -28,9 +28,16 @@ export default function CompaniesPage() {
         <div className="mt-(--spacing-section-sm) pb-(--spacing-section-sm)">
           <CompanyEntry
             index="01"
-            label="Outbound B2B"
-            status="Name in development"
-            description="A specialised business helping French industrial SMEs build more consistent commercial pipelines."
+            label="ORDIRIX"
+            status="Active"
+            description="Outbound systems for French industrial SMEs that need a more consistent flow of qualified commercial conversations."
+            href="https://ordirix.fr"
+          />
+          <CompanyEntry
+            index="02"
+            label="HYPETELL"
+            status="Coming soon"
+            description="An AI-powered business being developed for French local companies and independent operators."
           />
         </div>
       </Container>
