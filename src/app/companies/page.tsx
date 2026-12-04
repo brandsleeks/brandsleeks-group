@@ -13,7 +13,7 @@ export const metadata = buildPageMetadata({
 export default function CompaniesPage() {
   return (
     <main id="main-content" className="bg-background text-foreground">
-      <ManuscriptTitle label="Companies" title="Our companies" />
+      <ManuscriptTitle label="Companies" title="Our brands and activities" />
 
       <Container>
         <div className="max-w-(--container-manuscript) pt-(--spacing-section-sm)">
@@ -30,7 +30,7 @@ export default function CompaniesPage() {
             index="01"
             label="ORDIRIX"
             status="Active"
-            description="Outbound systems for French industrial SMEs that need a more consistent flow of qualified commercial conversations."
+            description="A brand operated by Brandsleeks Group Ltd. Outbound systems for French industrial SMEs that need a more consistent flow of qualified commercial conversations."
             href="https://ordirix.fr"
           />
           <CompanyEntry

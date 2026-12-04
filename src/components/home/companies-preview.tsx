@@ -7,7 +7,7 @@ const companies = [
     label: "ORDIRIX",
     status: "Active",
     description:
-      "Outbound systems for French industrial SMEs that need a more consistent flow of qualified commercial conversations.",
+      "A brand operated by Brandsleeks Group Ltd. Outbound systems for French industrial SMEs that need a more consistent flow of qualified commercial conversations.",
     href: "https://ordirix.fr",
   },
   {
@@ -25,7 +25,7 @@ export function CompaniesPreview() {
     <section className="viewport-section bg-background py-(--spacing-section-md) text-foreground md:py-(--spacing-section-lg)">
       <Container>
         <div className="max-w-(--container-reading)">
-          <h2 className="text-display-lg">Our companies</h2>
+          <h2 className="text-display-lg">Our brands and activities</h2>
           <p className="mt-6 text-body-lg text-muted-foreground-strong">
             Specialised businesses built around clear problems, focused
             markets and disciplined execution.
@@ -61,7 +61,7 @@ export function CompaniesPreview() {
                 aria-label={`Visit ${company.label}`}
                 className="col-start-2 text-body-sm font-medium text-foreground underline decoration-gold underline-offset-8 transition-colors duration-(--duration-fast) ease-(--ease-standard) hover:text-muted-foreground-strong md:col-start-auto md:justify-self-end md:pt-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
               >
-                Visit company
+                Visit website
               </Link>
             ) : (
               <span className="col-start-2 text-body-sm text-muted-foreground md:col-start-auto md:justify-self-end md:pt-3">
